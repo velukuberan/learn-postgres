@@ -1,0 +1,11 @@
+// get the total row counts
+SELECT
+    count(*)                                                   AS rows,
+    pg_size_pretty(pg_table_size('users'))                     AS table_size,
+    pg_size_pretty(pg_indexes_size('users'))                   AS indexes_size,
+    pg_size_pretty(pg_total_relation_size('users'))            AS total_size
+FROM users;
+
+
+// performance
+\timing on
